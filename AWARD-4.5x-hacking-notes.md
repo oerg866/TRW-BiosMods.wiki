@@ -227,13 +227,41 @@ SetupDefault        dw ?
 HelpString          dw ?                    ; offset
 MenuItem            ends
 ```
+# CMOS Layout (typical)
 
-# CMOS Layout
-
-| Bit  | Border Type |
+| Byte | Description |
 |------|--|
-| 0x01 |  |
-| 0x02 |  |
-| 0x04 |  |
-| 0x08 |  |
-| 0x10 |  |
+| 0x1E-0x25 | USER Drive 1 Configuration |
+|           | <WORD> Cylinders |
+|           | <BYTE> Heads |
+|           | <WORD> Precomp |
+|           | <WORD> Landing |
+|           | <BYTE> Sectors |
+| 0x26-0x27 | USER Drive 2 Configuration |
+| 0x3B      | *Weitek Coprocessor Config(?)* |
+| ----      | **SETUP DATA START** - *These are typical and can vary from BIOS to BIOS* |
+| 0x40      | Chipset Features |
+| 0x41      | Chipset Features (cont.) / Memory Timing Config |
+| 0x42      | Chipset Features (cont.) |
+| 0x43      | Chipset Features (cont.) |
+| 0x45-0x46 | IDE/IO-Controller Config |
+| 0x47      | USB Controller Config |
+| 0x50      | Power Management Config
+|           | *(For AMD K7: MSR Config)* |
+| 0x53      | ACPI Suspend Config |
+| 0x58-0x5A | *Old BIOSes: IDE/IO-Controller Config* |
+| 0x60      | PCI Features Config |
+| 0x62      | Jumperless CPU Config |
+| 0x63      | Jumperless CPU Config (also: ICW195 Clockgen config) |
+| 0x67      | *User Drive 3...something?* |
+| 0x68-0x6F | User Drive 3 Configuration |
+| 0x70      | *User Drive 4...something?* |
+| 0x71-0x79 | User Drive 4 Configuration |
+| 0x7A-0x7F | ? |
+
+Generally, it can be said that between 0x40 and 0x66 is fair game for a BIOS to claim as its setup data.
+
+For hacking, it's not really trivial to find a byte to put your own menu item data. 
+
+
+
