@@ -232,11 +232,11 @@ MenuItem            ends
 | Byte | Description |
 |------|--|
 | 0x1E-0x25 | USER Drive 1 Configuration |
-|           | <WORD> Cylinders |
-|           | <BYTE> Heads |
-|           | <WORD> Precomp |
-|           | <WORD> Landing |
-|           | <BYTE> Sectors |
+|           | WORD: Cylinders |
+|           | BYTE: Heads |
+|           | WORD: Precomp |
+|           | WORD: Landing |
+|           | BYTE: Sectors |
 | 0x26-0x27 | USER Drive 2 Configuration |
 | 0x3B      | *Weitek Coprocessor Config(?)* |
 | ----      | **SETUP DATA START** - *These are typical and can vary from BIOS to BIOS* |
