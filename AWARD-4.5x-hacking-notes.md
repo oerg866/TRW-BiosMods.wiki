@@ -282,7 +282,7 @@ MenuItem            ends
 |           | bit 6-1: CPU type |
 |           | bit 0: Has FPU |
 | 0x3E      | General BIOS settings (Halt on, swap floppy drive) |
-| 0x3F      | [CPU Feature Flags](#cmos-cpu-feature-flags) |
+| 0x3F      | [CPU Feature Flags](#cmos-cpu-feature-flags--override) |
 | | |
 | **0x40-0x66** | **Board-specific Setup** *These are rough estimates and will vary from BIOS to BIOS* |
 | 0x40      | Chipset Features |
