@@ -229,17 +229,62 @@ MenuItem            ends
 ```
 # CMOS Layout (typical)
 
-| Byte | Description |
-|------|--|
-| 0x1E-0x25 | USER Drive 1 Configuration |
+| Byte      | Description |
+|-----------|-------------|
+|||
+| **0x00-0x3F** | General BIOS Setup |
+| 0x00      | RTC Seconds |
+| 0x01      | RTA Seconds |
+| 0x02      | RTC Minutes |
+| 0x03      | RTA Minutes |
+| 0x04      | RTC Hours |
+| 0x05      | RTA Hours |
+| 0x06      | Day of week |
+| 0x07      | Day of month |
+| 0x08      | Month |
+| 0x09      | Year |
+| 0x0A-0x0C | ***free ?*** |
+| 0x0D      | *used but unknown* |
+| 0x0E      | Status (memory, keyboard, checksum, equipment) |
+| 0x0F      | *something related to ACPI?* |
+| 0x10      | Floppy disk configuration |
+| 0x11      | General BIOS settings (HDD Block Mode, A20 gate config, numlock) |
+| 0x12      | Drive 1/2 (C/D) present |
+| 0x13      | General BIOS settings (Floppy seek, Typematic) |
+| 0x14      | Installed Equipment |
+| 0x15-0x16 | WORD: Base Memory |
+| 0x17-0x18 | WORD: Extended memory |
+| 0x19      | Drive 1 (C) type |
+| 0x1A      | Drive 2 (D) type |
+| 0x1B      | *?*, on later BIOSes: processor number feature, needs more resarch |
+| 0x1C-0x1D | *password hash?* |
+| 0x1E-0x25 | USER Drive 1 (48) Configuration |
 |           | WORD: Cylinders |
 |           | BYTE: Heads |
 |           | WORD: Precomp |
 |           | WORD: Landing |
 |           | BYTE: Sectors |
-| 0x26-0x27 | USER Drive 2 Configuration |
-| 0x3B      | *Weitek Coprocessor Config(?)* |
-| ----      | **SETUP DATA START** - *These are typical and can vary from BIOS to BIOS* |
+| 0x26-0x2D | USER Drive 2 (49) Configuration |
+| 0x2E-0x2F | *CMOS checksum?* |
+| 0x30-0x31 | WORD: *Extended memory (again? what's the difference?)* |
+| 0x32      | Century |
+| 0x33      | *?* |
+| 0x34-0x36 | ***free?*** |
+| 0x37      | *?* |
+| 0x38      | Off-board EMS size |
+| 0x39      | Off-board EMS I/O Port |
+| 0x3A      | Off-board EMS page |
+| 0x3B      | Cache control, *Weitek Coprocessor Config(?)* |
+| 0x3C      | General BIOS Settings (OS for DRAM > 64MB, Report no FDD for Win95) |
+| 0x3D      | CPU Type / Index & Flags |
+|           | bit 7: Has L1 Cache |
+|           | *bit 6: Has x2 multiplier (very old bioses)*|
+|           | bit 6-1: CPU type |
+|           | bit 0: Has FPU |
+| 0x3E      | General BIOS settings (Halt on, swap floppy drive) |
+| 0x3F      | [CPU Feature Flags](#cmos-cpu-feature-flags) |
+| | |
+| **0x40-0x66** | **Board-specific Setup** *These are rough estimates and will vary from BIOS to BIOS* |
 | 0x40      | Chipset Features |
 | 0x41      | Chipset Features (cont.) / Memory Timing Config |
 | 0x42      | Chipset Features (cont.) |
@@ -253,9 +298,11 @@ MenuItem            ends
 | 0x60      | PCI Features Config |
 | 0x62      | Jumperless CPU Config |
 | 0x63      | Jumperless CPU Config (also: ICW195 Clockgen config) |
-| 0x67      | *User Drive 3...something?* |
+| | |
+| **0x67-0x7F** | **General BIOS setup (cont.)** |
+| 0x67      | User Drive 3 Type |
 | 0x68-0x6F | User Drive 3 Configuration |
-| 0x70      | *User Drive 4...something?* |
+| 0x70      | User Drive 4 Type |
 | 0x71-0x79 | User Drive 4 Configuration |
 | 0x7A-0x7F | ? |
 
@@ -263,5 +310,19 @@ Generally, it can be said that between 0x40 and 0x66 is fair game for a BIOS to 
 
 For hacking, it's not really trivial to find a byte to put your own menu item data. 
 
+# CMOS CPU feature flags + Override
 
+There is a lot of information out there, a lot of it congregated by Jan Steunebrink, but from what I've gathered this is the complete list of flags possible:
+
+
+|Note | These are for 486 era BIOSes |
+|-----------|-------------|
+| Bit 7 | Has x3 Multiplier |
+| Bit 6 | Has x2 Multiplier |
+| Bit 5 | *Has x4 Multiplier ('95+)* |
+| Bit 4 | Green CPU / Has SMI |
+| Bit 3 | *Has Write-Back Cache (very late'94+)* |
+| Bit 2 | CMOS override (not sure but I think it's a clear-CMOS thing) |
+| Bit 1 | Warm boot flag |
+| Bit 0 | *CMOS checksum error (this was deprecated at some point)*|
 
