@@ -29,9 +29,11 @@ These were all tested after **adding the VLB hardware ID and string back into th
 | [`24107.zip`](assets/24107.zip)       | 2.41.07           | 17.12.1997 | ✅       | All PCI  | **Works!** <br> ![](assets/24107.png) |
 
 
-2.30.03, and 2.30.21 has VLB section commented out, perhaps there is some code in there but untested.
+2.30.03, and 2.30.21 has VLB section commented out
 2.30.10 is Trio64V2 only
 2.30.15+ has no VLB mentions in INF
 
 2.30.15 not tested cause I couldn't find it anymore after I found it the first time %-)
 
+
+Interestingly, 2.30.03 broke with VLB cards, while later versions fixed them again. Weirdos.
