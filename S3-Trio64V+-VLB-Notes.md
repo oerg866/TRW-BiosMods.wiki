@@ -37,3 +37,22 @@ These were all tested after **adding the VLB hardware ID and string back into th
 
 
 Interestingly, 2.30.03 broke with VLB cards, while later versions fixed them again. Weirdos.
+
+### Mouse cursor behavior
+
+Annoyingly the mouse cursor broke on working setups after installing DirectX 6.1 and I have no idea why.
+
+Downgrading the driver and upgrading it again fixed that issue briefly, before it reappeared after using the system for a while.
+
+It seems this applies to all drivers that don't officially support VLB.
+
+## How to install the driver (Windows 95 OSR2)
+
+- Install Windows 95 and let it detect the hardware as normal
+- The card will get installed as "S3" and only work in 16 color VGA mode
+- Then you can - **IN THE DISPLAY PROPERTIES ONLY** - Change the display adapter type.
+- Change it to the integrated S3 Trio 64V+ driver and reboot.
+- Then your system is functional and all color modes are available.
+- *Now* you can change your driver (also in the display properties only) to the version you want to test.
+
+ANY OTHER SEQUENCE OF ACTIONS will cause the driver to **not load at all**. What a piece of sh*t.
