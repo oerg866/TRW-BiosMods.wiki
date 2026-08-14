@@ -9,7 +9,7 @@
 | [`gtw95268.exe`](assets/gtw95268.exe) | 4.02.268          | 01.05.1996 | ❌       | some VLB and PCI | Diamond GT Windows 95 Drivers. **Rundll32 error when opening display properties, DDOM95.DRV crash** |
 | [`dx2.zip`](assets/dx2.zip)           | 4.03.1096         | 02.06.1996 | ❌       | ? | Microsoft DirectX 2.0 drivers. **Code 23, will always start in 16 color VGA mode and give Display Adapter Error message** |
 | [`w9521103.zip`](assets/w9521103.zip) | 2.11.03           | 12.06.1996 | ✅       | All ISA, VLB, PCI until 64V+ Rev 5F, Trio64V2 DX/GX> | *Last official driver with VLB Support indicated in INF* |
-| [`dx3.zip`](assets/dx3.zip)           | 4.03.2030         | 29.09.1996 | ✅       | All ISA, VLB, PCI | Microsoft DirectX 3.0 drivers. Also comes with Windows 95 OSR2. **Code 23, will always start in 16 color VGA mode and give Display Adapter Error message** |
+| [`dx3.zip`](assets/dx3.zip)           | 4.03.2030         | 29.09.1996 | ✅       | All ISA, VLB, PCI | Microsoft DirectX 3.0 drivers. Also comes with Windows 95 OSR2. |
 | [`ST_765.zip`](assets/ST_765.zip)     | 4.02.098          | 02.01.1997 | ✅       | Vision968/Trio64V+ | Diamond Stealth 64 Video 3000 / 2001 VLB/PCI. Works on one system, fails on another: ![](assets/dmfail.png) |
 | [`p64v124f.zip`](assets/p64v124f.zip) | 4.02.0096-1.24F   | 31.01.1997 | ❌       | ALL VLB, PCI | STB Powergraph 64 Drivers. **BSOD**: ![](assets/stbbsod.png)|
 | [`dx5.zip`](assets/dx5.zip)           | 4.10.1555         | 14.07.1997 | ⚠        | All ISA, VLB, PCI | Microsoft DirectX 5.0 drivers. **Mouse Cursor is just a black rectangle** |
