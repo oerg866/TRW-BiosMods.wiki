@@ -1,3 +1,25 @@
+This document aims to be a reference for everybody using an S3 Trio64(V+) VLB graphics card.
+
+There are many potential pitfalls or other issues here, so this reference aims to help with that.
+
+## Cards
+
+* **STB Powergraph 64 VL**  
+  This is, to my knowledge, the only Trio64V+-based VLB card available in quantity in retail.
+* **Diamond Stealth 64 Video 2001 VLB**  
+  This card exists according to the Diamond drivers, but I'm not sure it actually got a physical release, as I cannot find any info about it.
+* **TheRetroWeb Prometheus VLB**  
+  A card designed by computerguy069. It is a **clone of the STB Powergraph 64 VL**.  
+  This is an open-source card.
+* **Madao MK-765VL**  
+  A card designed by Madao. It is a **clone of the STB Powergraph 64 VL**.  
+  This is *not* an open-source card, but the gerber files are available to produce your own PCBs.
+
+## ROMs
+
+...coming soon...
+
+
 ## Drivers For Windows 95/98
 
 | File name                             | Version           | Date       | Test     | Supported HW          | Notes |
@@ -56,3 +78,11 @@ It seems this applies to all drivers that don't officially support VLB.
 - *Now* you can change your driver (also in the display properties only) to the version you want to test.
 
 ANY OTHER SEQUENCE OF ACTIONS will cause the driver to **not load at all**. What a piece of sh*t.
+
+# Known Issues
+
+## My Windows 95 session crashes / freezes when shutting down or restarting
+
+Disable Video BIOS shadowing/caching in the BIOS settings:
+
+![](assets/vbiosshadow.png)
